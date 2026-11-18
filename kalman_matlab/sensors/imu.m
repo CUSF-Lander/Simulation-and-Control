@@ -2,8 +2,8 @@ function y = imu(state, inputs)
     %  Extract States 
     % Position
     x  = state(1);  x2  = state(2);  x3  = state(3);  
-    % Euler Angles (Roll, Pitch, Yaw)
-    p = state(4); q = state(5); u = state(6); 
+    % Euler Angles 
+    p = state(4); q = state(5); u = state(6); % pitch, yaw, roll?
     % Velocity
     vx = state(7);  vy = state(8);  vz = state(9);  
     % Angular Rates (p, q, r)

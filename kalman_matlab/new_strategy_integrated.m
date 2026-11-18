@@ -105,7 +105,7 @@ Jy = params.Jy;
 Jz = params.Jz; 
 g = params.g; 
 c = params.Km/params.Kt; %0.05; %constant Tm = c * F
-r = params.a + params.b; %0.1;
+r = params.a; %+ params.b; %0.1;
 
 params_control = [m; Jx; Jy; Jz; c; r; g];
 
@@ -159,10 +159,7 @@ sys_red_ss = ss(A2_sys, B2_sys, C2_sys, D2_sys);
 sys_red_int = ss(A2_int, B2_int, C2_int, D2_int);
 
 
-Q = diag([30.0,10.0, 300,300, 10.0, 10.0, 10.0, 1.0, 30.0]);
-R = diag([1.0, 1.0, 0.6, 2500]);
-
-K_att = lqr(sys_red_int, Q, R);
+K_att = lqr(sys_red_int, Q_control, R_control);
 disp(K_att)
 
 A3_numeric = subs(A3);

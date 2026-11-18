@@ -22,7 +22,7 @@ function dx = drone_dynamics(state, inputs, params)
     Jy = params.Jy;
     Jz = params.Jz;
     a = params.a;
-    b = params.b;
+    %b = params.b;
     
     % Transformation matrix from body angular velocity to Tait-Bryan Rates
 
