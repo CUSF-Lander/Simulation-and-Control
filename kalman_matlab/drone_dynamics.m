@@ -88,9 +88,18 @@ function dx = drone_dynamics(state, inputs, params)
     vw_dot = R * vb_dot;
     %% Combined non-linear model
     
-    dx = [ pw_dot;
-            nw_dot;
-            vw_dot;
-            wb_dot ];
+    dx = [  pw_dot; % position dot
+            nw_dot; % attitude dot
+            vw_dot; % linear velocity dot
+            wb_dot ]; % angular velocity dot
+
+
+        
+    % State vectors used for derivation
+    nw = [p q u].';     % Attitude (world frame)
+    wb = [wx wy wz].';  % Angular velocity (body frame)
+    pw = [x y z].';     % Position (world frame)
+    %vb = [vx vy vz].';  % Velocity (body frame)    
+    vw = [vx vy vz].';  % Velocity (world frame)    
 
 end

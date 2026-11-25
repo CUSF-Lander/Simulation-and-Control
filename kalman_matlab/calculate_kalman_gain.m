@@ -1,4 +1,4 @@
-%% Calculates kalman gain at equlibrium
+    %% Calculates kalman gain at equlibrium
 
 % System Matrix-A 
 A = A_numeric;
