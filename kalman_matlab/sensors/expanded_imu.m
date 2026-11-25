@@ -29,7 +29,7 @@ function y = expanded_imu(state, inputs, params)
     % State vectors used for derivation
     nw = [p q u].';     % Attitude (world frame)
     wb = [wx wy wz].';  % Angular velocity (body frame)
-    vw_dot = [ax; ay; az];%+ [0; 0; g]; %IMUs don't read gravity
+    vw_dot = [ax; ay; az] + [0; 0; -g];
     vb_dot = R.' * vw_dot; 
 
     %% Acceleration Vectors
