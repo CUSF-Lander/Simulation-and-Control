@@ -33,15 +33,6 @@ function next_state = expanded_drone_dynamics(state, inputs, params)
     a = params.a;
     %b = params.b;  
     
-    % Transformation matrix from body angular velocity to Tait-Bryan Rates
-
-    W = [ 1, 0,      -sin(q)         ;
-          0, cos(p),  cos(q)*sin(p)  ;
-          0, -sin(p), cos(q)*cos(p) ];
-    
-    Winv = [ 1,  sin(p)*tan(q),  cos(p)*tan(q);
-             0,  cos(p),         -sin(p);
-             0,  sin(p)/cos(q),  cos(p)/cos(q) ];
     
     % Rotation matrix from body to world frame, input: roll, pitch, yaw
     R = [cos(q)*cos(u), sin(p)*sin(q)*cos(u)-cos(p)*sin(u), cos(p)*sin(q)*cos(u)+sin(p)*sin(u) ;

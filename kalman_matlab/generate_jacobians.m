@@ -20,7 +20,7 @@ matlabFunction(A_sym, B_sym, H_imu_sym, 'File', 'get_Jacobians', 'Vars', {state_
 
 %% Calculate the numerical Jacobians (for the Kalman gain calculations)
 
-% Convert to numerical matrices at the equilbrium point (All discretized already)
+% Convert to numerical matrices at the equilibrium point (All discretized already)
 A_numeric = double(subs(A_sym, [state_sym; input_sym], [x_eq; u_eq]));
 B_numeric = double(subs(B_sym, [state_sym; input_sym], [x_eq; u_eq]));
 H_numeric = double(subs(H_imu_sym, [state_sym; input_sym], [x_eq; u_eq]));
