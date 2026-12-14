@@ -21,7 +21,11 @@ function [x_estimate, last_gps_val] = kalman_filter(x_estimate, inputs, last_gps
     p = x_estimate(4); q = x_estimate(5); u = x_estimate(6);
     %p = z_imu(1); q = z_imu(2); u = z_imu(3);
 
-    
+    % Rotation matrix from body to world frame, input: roll, pitch, yaw
+    R = [cos(q)*cos(u), sin(p)*sin(q)*cos(u)-cos(p)*sin(u), cos(p)*sin(q)*cos(u)+sin(p)*sin(u) ;
+        cos(q)*sin(u), sin(p)*sin(q)*sin(u)+cos(p)*cos(u), cos(p)*sin(q)*sin(u)-sin(p)*cos(u) ;
+        -sin(q),       sin(p)*cos(q),                      cos(p)*cos(q)                     ];
+
     weight = params.m*params.g;
     stationary_wt = sqrt(weight/(params.Kt * 2));
 
@@ -51,7 +55,7 @@ function [x_estimate, last_gps_val] = kalman_filter(x_estimate, inputs, last_gps
 
     % Innovation calculation 
     z_predicted = H * x_pred;
-    z_predicted(4:6) = x_pred(13:15); % instead of using matrix calculation, take accelerations directly from the state
+    z_predicted(4:6) = R.' * x_pred(13:15); % instead of using matrix calculation, take accelerations directly from the state
     innov = z - z_predicted;
 
 
@@ -64,3 +68,6 @@ function [x_estimate, last_gps_val] = kalman_filter(x_estimate, inputs, last_gps
     delta = x_pred(15) - x_estimate(15);
     %fprintf('\nDelta z accceleration = %f', delta);
 end
+
+
+
