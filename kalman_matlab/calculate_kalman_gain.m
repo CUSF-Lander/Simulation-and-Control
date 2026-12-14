@@ -40,9 +40,10 @@ R_100 = diag([imu_variance barometer_variance]);
 R_20 = diag([imu_variance barometer_variance gps_variance]);
 
 % Process Noise Distribution Matrix. - Noise enters only through acceleration
-G = zeros(18, 18); 
-G(13:18, 13:18) = eye(6); 
-
+G = zeros(18, 18);
+G(1:6,   13:18) = 0.5 * (params.dt^2) * eye(6);
+G(7:12,  13:18) = params.dt * eye(6);
+G(13:18, 13:18) = eye(6);
 
 % Calculate discrete steady-state kalman gain
 A_nudge = A * 0.9999; %dirty step to avoid error
