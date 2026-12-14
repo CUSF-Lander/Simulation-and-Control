@@ -7,14 +7,24 @@ A = A_numeric;
 B = B_numeric;
 
 % Measurements Matrix-C 
-H_imu = H_numeric; % IMU
+% H_imu = H_numeric; % IMU
 
 H_barometer = [0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]; % barometer
 
 H_gps = [1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0;
          0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0;
          0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]; % gps
-       
+
+H_imu = [0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0;
+         0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0;
+         0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0;
+         0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0;
+         0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0;
+         0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0;
+         0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0;
+         0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0;
+         0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0];
+
 H_100 = [H_imu; H_barometer];       % 100Hz Measurement Matrix (excludes gps)
 H_20 = [H_imu; H_barometer; H_gps]; % 20Hz Measurement Matrix (includes gps)
 H = H_imu;
