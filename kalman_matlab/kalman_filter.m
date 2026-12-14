@@ -55,7 +55,9 @@ function [x_estimate, last_gps_val] = kalman_filter(x_estimate, inputs, last_gps
 
     % Innovation calculation 
     z_predicted = H * x_pred;
-    z_predicted(4:6) = R.' * x_pred(13:15); % instead of using matrix calculation, take accelerations directly from the state
+    z_predicted(4:6) = x_pred(13:15); % world frame accelerations    %R.' * x_pred(13:15); % change to body frame acclerations
+    z(4:6) = R * z_imu(4:6);
+
     innov = z - z_predicted;
 
 

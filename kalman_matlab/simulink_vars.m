@@ -34,7 +34,7 @@ params.dt = dt;
 x_eq = zeros(18,1);
 x_eq(3) = 3;
 
-% Calculate motor speed (wt) needed to hover: Ft = Kt*(wt1^2 + wt2^2) = m*g
+% Calculate motor speed (wt) needed to hover: F t = Kt*(wt1^2 + wt2^2) = m*g
 weight = m*g;
 stationary_wt = sqrt(weight/(Kt * 2));
 
@@ -46,7 +46,7 @@ LIN_TUNING = 1; %Can modify this as a way to tune the kalman filter
 ANG_TUNING = 1; 
 angular_acc_noise = ANG_TUNING*ones(3,1);
 linear_acc_noise  = LIN_TUNING*ones(3,1);
-process_noise_variance = [angular_acc_noise; linear_acc_noise]; % [x,y,z,p,q,u] %this is only the noise in the acceleration
+process_noise_variance = [linear_acc_noise; angular_acc_noise]; % [x,y,z,p,q,u] %this is only the noise in the acceleration
 initial_noise = 0.000001; % Effectively zero
 
 % Initial State

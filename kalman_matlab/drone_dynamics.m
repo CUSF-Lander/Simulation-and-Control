@@ -24,6 +24,7 @@ function dx = drone_dynamics(state, inputs, params)
     a = params.a;
     %b = params.b;
     
+
     % Transformation matrix from body angular velocity to Tait-Bryan Rates
 
     W = [ 1, 0,      -sin(q)         ;
@@ -92,14 +93,4 @@ function dx = drone_dynamics(state, inputs, params)
             nw_dot; % attitude dot
             vw_dot; % linear velocity dot
             wb_dot ]; % angular velocity dot
-
-
-        
-    % State vectors used for derivation
-    nw = [p q u].';     % Attitude (world frame)
-    wb = [wx wy wz].';  % Angular velocity (body frame)
-    pw = [x y z].';     % Position (world frame)
-    %vb = [vx vy vz].';  % Velocity (body frame)    
-    vw = [vx vy vz].';  % Velocity (world frame)    
-
 end

@@ -29,10 +29,6 @@ function [x_estimate, last_gps_val] = improved_kalman_filter(x_estimate, inputs,
     % Prediction update
     x_pred = expanded_drone_dynamics(x_estimate, inputs, params);
     
-    % Convert imu measurements from body to world frame
-    zw_acc = z_imu(4:6);
-    z_imu = [z_imu(1:3);zw_acc;z_imu(7:9)];
-    
     % Define measurement matrix and vector depending on if gps has updated
     if gps_present
         H = [H_imu; H_barometer; H_gps];
@@ -46,11 +42,15 @@ function [x_estimate, last_gps_val] = improved_kalman_filter(x_estimate, inputs,
     
     % Innovation calculation 
     z_predicted = H * x_pred;
-    z_predicted(4:6) = R.' * x_pred(13:15); % instead of using matrix calculation, take accelerations directly from the state
+    % instead of using matrix calculation, take accelerations directly from the state
+    z_predicted(4:6) = x_pred(13:15); % world frame accelerations    %R.' * x_pred(13:15); % change to body frame acclerations
+    z(4:6) = R * z_imu(4:6);
+
     innov = z - z_predicted;
     
+
     % Measurement Update
-    x_estimate = x_pred + kf * (innov);
+    x_estimate = x_pred + kf * innov;
     
 
 
